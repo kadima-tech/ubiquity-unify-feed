@@ -1,9 +1,14 @@
 # python:3.15.2-slim
 # CPython 3.15.2, tagged 2026-10-25 (includes CVE-2026-115557).
-# Newest stable slim digest published on or before 2026-11-18. Multi-arch index.
-# The tag was rebuilt 2026-11-24 (sha256:63bb298d2b7b88f176f51b5189f54ce6535c997682ea70885d2132f5d473a8a5); that digest is inside the cooldown.
+# Newest multi-arch index published before 2026-11-25T08:48Z.
+# Newest referenced image was pushed 2026-11-24T14:06:32Z (s390x). This digest was
+# still the live 3.15.2-slim tag at 2026-11-25T09:23Z.
+# amd64 created 2026-11-24T04:51:26Z; arm64 created 2026-11-24T04:55:08Z.
+# The tag moved 2026-11-27T23:08:32Z to
+# sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+# (riscv64 only; amd64 and arm64 are unchanged). That digest is inside the cooldown.
 # No 3.15.3 exists. Python 3.16.0a2 is alpha.
-FROM python:3.15.2-slim@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87e4b031bc36928
+FROM python:3.15.2-slim@sha256:63bb298d2b7b88f176f51b5189f54ce6535c997682ea70885d2132f5d473a8a5
 
 WORKDIR /app
 
