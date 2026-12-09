@@ -1,21 +1,39 @@
-# python:3.15.2-slim
-# CPython 3.15.2, tagged 2026-10-25 (includes CVE-2026-115557).
-# Newest multi-arch index published before 2026-11-25T08:48Z.
-# Newest referenced image was pushed 2026-11-24T14:06:32Z (s390x). This digest was
-# still the live 3.15.2-slim tag at 2026-11-25T09:23Z.
-# amd64 created 2026-11-24T04:51:26Z; arm64 created 2026-11-24T04:55:08Z.
-# The tag moved 2026-11-27T23:08:32Z to
-# sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
-# (riscv64 only; amd64 and arm64 are unchanged). That digest is inside the cooldown.
-# No 3.15.3 exists. Python 3.16.0a2 is alpha.
-FROM python:3.15.2-slim@sha256:63bb298d2b7b88f176f51b5189f54ce6535c997682ea70885d2132f5d473a8a5
+# python:3.15.3-slim
+# CPython 3.15.3, tagged 2026-12-08T12:07:03Z by Hugo van Kemenade
+# (same release manager as 3.15.2). Past the 2026-12-02T08:59Z cooldown only
+# because it is the official fix for published security advisories.
+# Linux runtime fixes checked in the 3.15.3 tree:
+#   CVE-2026-16052 (published 2026-11-12T16:28:03Z) http.cookies
+#   CVE-2026-124249 (published 2026-11-09T14:20:47Z) http.cookiejar
+#   CVE-2026-116566 / PSF-2026-48 (published 2026-10-29T17:45:47Z) socket.getaddrinfo
+#   CVE-2026-115559 (published 2026-11-10T18:39:57Z) imaplib STARTTLS
+#   CVE-2026-115791 (published 2026-11-10T16:33:49Z) gzip/tarfile/zipfile CLI
+#   bundled libexpat: CVE-2026-124317, CVE-2026-128241, CVE-2026-134703,
+#   CVE-2026-113351, CVE-2026-115506, CVE-2026-117610, CVE-2026-118370
+# CVE-2026-115557 is already in 3.15.2. CVE-2026-107784 and CVE-2026-124851
+# are Windows or Android/iOS/Windows only.
+# Versioned tag 3.15.3-slim updated 2026-12-08T23:11:42.667822Z.
+# amd64 created 2026-12-08T22:15:23Z; arm64 created 2026-12-08T22:18:11Z.
+# Debian trixie snapshot @1795392000, same as the previous amd64 image.
+# No riscv64 in this index. Python 3.16.0a2 (tagged 2026-11-10T16:57:17Z) is alpha.
+# Floating tag 3.15-slim moved 2026-12-09T02:10:51Z to
+# sha256:41ffdbb4535cfbbf0217721cee1e491b961b3e72f2bd53b5504317a11f3ad381.
+# Its amd64 and arm64 blobs match this image; its riscv64 blob is still 3.15.2.
+FROM python:3.15.3-slim@sha256:3d798c82cc312c95993cb79b1b22b02c838fc5fa6f43beb5cffe75d067cadc4e
 
 WORKDIR /app
 
-# Install system dependencies for OpenCV
+# Install system dependencies for OpenCV.
+# passwd and login.defs 1:4.17.4-2+deb13u1 were seen in debian-security on
+# snapshot.debian.org at 2026-11-25T16:33:20Z (before 2026-12-02T08:59Z).
+# Same Shadow package maintainers. The changelog only drops newuidmap/newgidmap
+# pid:<fd> support; uidmap is not installed. These two packages were rebuilt
+# in that upload. Maintainer scripts are unchanged.
 RUN apt-get update && apt-get install -y \
     libgl1 \
     libglib2.0-0 \
+    login.defs=1:4.17.4-2+deb13u1 \
+    passwd=1:4.17.4-2+deb13u1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements first to leverage Docker cache
