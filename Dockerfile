@@ -1,7 +1,6 @@
 # python:3.15.3-slim
 # CPython 3.15.3, tagged 2026-12-08T12:07:03Z by Hugo van Kemenade
-# (same release manager as 3.15.2). Past the 2026-12-02T08:59Z cooldown only
-# because it is the official fix for published security advisories.
+# (same release manager as 3.15.2). That tag is before 2026-12-09T08:52Z.
 # Linux runtime fixes checked in the 3.15.3 tree:
 #   CVE-2026-16052 (published 2026-11-12T16:28:03Z) http.cookies
 #   CVE-2026-124249 (published 2026-11-09T14:20:47Z) http.cookiejar
@@ -12,28 +11,32 @@
 #   CVE-2026-113351, CVE-2026-115506, CVE-2026-117610, CVE-2026-118370
 # CVE-2026-115557 is already in 3.15.2. CVE-2026-107784 and CVE-2026-124851
 # are Windows or Android/iOS/Windows only.
-# Versioned tag 3.15.3-slim updated 2026-12-08T23:11:42.667822Z.
+# This index was updated 2026-12-08T23:11:42.667822Z.
 # amd64 created 2026-12-08T22:15:23Z; arm64 created 2026-12-08T22:18:11Z.
-# Debian trixie snapshot @1795392000, same as the previous amd64 image.
-# No riscv64 in this index. Python 3.16.0a2 (tagged 2026-11-10T16:57:17Z) is alpha.
-# Floating tag 3.15-slim moved 2026-12-09T02:10:51Z to
-# sha256:41ffdbb4535cfbbf0217721cee1e491b961b3e72f2bd53b5504317a11f3ad381.
-# Its amd64 and arm64 blobs match this image; its riscv64 blob is still 3.15.2.
+# Debian trixie snapshot @1795392000.
+# The current 3.15.3-slim tag (sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d)
+# was updated 2026-12-11T14:08:46Z, after 2026-12-09T08:52Z. Its amd64 and arm64
+# blobs are still this image. The new content is riscv64, built 2026-12-11T12:13:04Z.
+# CI does not ship riscv64, and that digest is not a named security fix.
+# Python 3.16.0a3 is alpha.
 FROM python:3.15.3-slim@sha256:3d798c82cc312c95993cb79b1b22b02c838fc5fa6f43beb5cffe75d067cadc4e
 
 WORKDIR /app
 
 # Install system dependencies for OpenCV.
-# passwd and login.defs 1:4.17.4-2+deb13u1 were seen in debian-security on
-# snapshot.debian.org at 2026-11-25T16:33:20Z (before 2026-12-02T08:59Z).
-# Same Shadow package maintainers. The changelog only drops newuidmap/newgidmap
-# pid:<fd> support; uidmap is not installed. These two packages were rebuilt
-# in that upload. Maintainer scripts are unchanged.
+# passwd and login.defs 1:4.17.5-0+deb13u1 were seen in debian-security on
+# snapshot.debian.org at 2026-12-15T21:03:59Z. That is after 2026-12-09T08:52Z.
+# Taken as the Debian security upload for CVE-2026-150246 (published
+# 2026-12-15T17:55:43Z). Upstream tag 4.17.5 was published 2026-12-15T12:04:11Z
+# by shadow-maint/shadow. Same Debian maintainer as 4.17.4-2+deb13u1
+# (Chris Hofstaedtler). passwd.postinst and login.defs.postinst are unchanged.
+# uidmap is not installed. groupmems --root is removed upstream; this image
+# does not call groupmems.
 RUN apt-get update && apt-get install -y \
     libgl1 \
     libglib2.0-0 \
-    login.defs=1:4.17.4-2+deb13u1 \
-    passwd=1:4.17.4-2+deb13u1 \
+    login.defs=1:4.17.5-0+deb13u1 \
+    passwd=1:4.17.5-0+deb13u1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements first to leverage Docker cache
