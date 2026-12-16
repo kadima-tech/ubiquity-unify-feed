@@ -24,7 +24,7 @@ markupsafe==3.0.4
 # the cutoff. Taken as the official fix for published advisories:
 # GHSA-rhw4-jf8v-p749 / CVE-2026-141412 (published 2026-12-15T07:04:26Z),
 # GHSA-8qhf-47q9-4g2j / CVE-2026-141413 (published 2026-12-15T07:05:08Z),
-# GHSA-3964-798m-7pm8 / CVE-2026-141414 (published 2026-12-15T07:05:29Z),
+# GHSA-3964-798m-7ccq / CVE-2026-141414 (published 2026-12-15T07:05:29Z),
 # GHSA-c576-wqhc-7pm8 / CVE-2026-141415 (published 2026-12-15T07:07:04Z).
 # Same maintainers (Andrey Petrov, Seth Michael Larson, Quentin Pradet,
 # Illia Volochii). No install scripts. requests 2.34.2 allows urllib3>=1.26,<3.
