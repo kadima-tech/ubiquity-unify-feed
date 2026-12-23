@@ -14,12 +14,19 @@
 # This index was updated 2026-12-08T23:11:42.667822Z.
 # amd64 created 2026-12-08T22:15:23Z; arm64 created 2026-12-08T22:18:11Z.
 # Debian trixie snapshot @1795392000.
-# The current 3.15.3-slim tag (sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d)
-# was updated 2026-12-11T14:08:46Z, after 2026-12-09T08:52Z. Its amd64 and arm64
-# blobs are still this image. The new content is riscv64, built 2026-12-11T12:13:04Z.
-# CI does not ship riscv64, and that digest is not a named security fix.
-# Python 3.16.0a3 is alpha.
-FROM python:3.15.3-slim@sha256:3d798c82cc312c95993cb79b1b22b02c838fc5fa6f43beb5cffe75d067cadc4e
+# Index digest sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+# was published 2026-12-11T14:08:46Z, before 2026-12-16T08:50Z. amd64
+# (sha256:fd698d23392d9b50163cb9b688dd99d3efeffbbfcc652804bbdf881ded8bb377) and
+# arm64 (sha256:e0bb595313891cad45940c52ae89d65252cc0daee5f41948a36a9af19751bf74)
+# match the 2026-12-08 image. The index adds riscv64, built 2026-12-11T14:06:28Z.
+# CI still ships linux/amd64 and linux/arm64 only.
+# The current 3.15.3-slim tag (sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f)
+# was updated 2026-12-19T11:10:19Z, after the cutoff. That rebuild uses Debian
+# snapshot @1797552000 (2026-12-18). Compared with this image, the only package
+# changes are passwd and login.defs 1:4.17.4-2 -> 1:4.17.5-0+deb13u1, which this
+# Dockerfile already pins. Not a named security fix beyond that pin.
+# Python 3.16.0a3 is alpha. Python 3.15.4 is not published.
+FROM python:3.15.3-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 
 WORKDIR /app
 
