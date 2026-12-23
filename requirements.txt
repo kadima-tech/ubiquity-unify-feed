@@ -11,12 +11,12 @@ certifi==2026.11.20
 # 3.5.3 (PyPI 2026-11-23T02:43:14Z, GitHub release 2026-11-23T00:58:21Z).
 charset-normalizer==3.5.3
 click==8.5.1
-# 3.21 (PyPI 2026-12-04T01:41:55Z, GitHub release 2026-12-04T01:42:14Z) is the
-# newest stable release before 2026-12-09T08:52Z. Same author (Kim Davies) and
-# github.com/kjd/idna. No new install hooks; the existing idna console script
-# is unchanged. Requires Python >=3.10, which is below NumPy's >=3.12 floor.
-# 3.22 (PyPI 2026-12-10T23:00:31Z) is after the cutoff and is not a security fix.
-idna==3.21
+# 3.22 (PyPI 2026-12-10T23:00:31Z, GitHub release 2026-12-10T23:00:51Z) is the
+# newest stable release before 2026-12-16T08:50Z. Same author (Kim Davies) and
+# github.com/kjd/idna. pyproject.toml is unchanged from 3.21: flit_core build,
+# no install/postinstall scripts, existing idna console script unchanged.
+# Requires Python >=3.10, which is below NumPy's >=3.12 floor.
+idna==3.22
 itsdangerous==2.2.0
 jinja2==3.1.6
 markupsafe==3.0.4
